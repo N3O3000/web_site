@@ -1,0 +1,24 @@
+{
+  "renescure": [
+    { "nom": "Ligne A", "url": "https://leancure.renescure.com/a" },
+    { "nom": "Ligne B", "url": "https://leancure.renescure.com/b" },
+    { "nom": "Ligne C", "url": "https://leancure.renescure.com/c" }
+  ],
+  "estrees-mons": [
+    { "nom": "Ligne 86", "url": "https://leancure.estrees.com/86" },
+    { "nom": "Ligne 87", "url": "https://leancure.estrees.com/87" },
+    { "nom": "Ligne 88", "url": "https://leancure.estrees.com/88" }
+  ],
+  "vaulx-vraucourt": [{ "nom": "Ligne Unique", "url": "#" }],
+  "montreuil-bellay": [{ "nom": "Production", "url": "#" }],
+  "doue-la-fontaine": [{ "nom": "Production", "url": "#" }],
+  "labenne": [{ "nom": "Ligne 1", "url": "#" }],
+  "borderes": [{ "nom": "Ligne Principale", "url": "#" }],
+  "bekescsaba": [{ "nom": "Sor 1", "url": "#" }],
+  "nagykőrös": [{ "nom": "Production 1", "url": "#" }],
+  "níreďháza": [{ "nom": "Ligne 1", "url": "#" }],
+  "gniewkowo": [{ "nom": "Linia 1", "url": "#" }],
+  "santarem": [{ "nom": "Linha 1", "url": "#" },
+    { "nom": "Linha 2", "url": "#" },
+    { "nom": "Linha 3", "url": "#" }
+  ]}

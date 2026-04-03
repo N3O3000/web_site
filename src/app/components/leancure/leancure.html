@@ -1,0 +1,153 @@
+
+/* PAGE PRINCIPALE LEANCURE MES */
+<div class="min-h-screen bg-slate-50 text-slate-900 p-6 md:p-12">
+
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- HEADER : logo + identité + bouton retour -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+
+      <!-- Bloc identité (logo + titre) -->
+      <div class="flex items-center gap-6">
+
+        <!-- Logo avec effet hover -->
+        <div class="relative group">
+
+          <!-- Glow en arrière-plan -->
+          <div class="absolute inset-0 bg-orange-500 blur-xl opacity-10 group-hover:opacity-30 transition-opacity"></div>
+
+          <!-- Conteneur logo -->
+          <div class="relative w-24 h-24 bg-white rounded-[2rem] shadow-xl flex items-center justify-center p-4 border border-slate-100 transition-transform group-hover:rotate-2">
+            <img src="/logos/leancure.png" alt="Leancure MES" class="w-full h-full object-contain">
+          </div>
+
+        </div>
+
+        <!-- Texte identité -->
+        <div>
+
+          <!-- Badges -->
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-3 py-1 bg-[#335544] text-white rounded-lg text-[10px] font-black uppercase tracking-widest italic">
+              {{ translate.translate('LEANCURE_PERF') }}
+            </span>
+
+            <span class="text-slate-300">/</span>
+
+            <span class="text-orange-500 font-bold text-[10px] uppercase tracking-widest italic tracking-[0.2em]">
+              Solution MES
+            </span>
+          </div>
+
+          <!-- Titre principal -->
+          <h1 class="text-5xl font-black tracking-tighter uppercase italic text-slate-800">
+            Lean<span class="text-orange-600">Cure</span>
+          </h1>
+
+          <!-- Sous-titre dynamique avec ville -->
+          <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-1 italic">
+            {{ translate.translate('LEANCURE_SUB') }} · 
+            {{ translate.translate('SITE_LABEL') }} 
+            {{ ville.replace('-', ' ') }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Bouton retour -->
+      <button 
+        (click)="goBack()" 
+        class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-slate-500 font-bold hover:bg-[#335544] hover:text-white transition-all active:scale-95 shadow-sm uppercase">
+
+        ← {{ translate.translate('RETURN_SITE_SHORT') }}
+
+      </button>
+
+    </div>
+
+    <!-- GRID DES LIGNES MES -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Boucle des lignes -->
+      @for (l of lignes; track l.nom) {
+
+        <!-- Carte ligne cliquable -->
+        <button 
+          (click)="ouvrirLigne(l.url)"
+          class="group relative p-10 bg-white rounded-[3rem] border-2 border-slate-100 hover:border-orange-500/30 shadow-lg hover:shadow-2xl transition-all duration-300 text-left active:scale-[0.98] overflow-hidden"
+        >
+
+          <!-- Numéro en arrière-plan (effet design) -->
+          <div class="absolute -right-4 -top-8 text-[12rem] opacity-[0.03] font-black text-orange-950 group-hover:opacity-[0.08] group-hover:-translate-x-4 transition-all duration-500">
+            {{ $index + 1 }}
+          </div>
+
+          <!-- Contenu principal -->
+          <div class="relative z-10">
+
+            <!-- Header carte -->
+            <div class="flex justify-between items-start mb-10">
+
+              <!-- Texte -->
+              <div class="flex flex-col">
+
+                <!-- Label -->
+                <span class="text-[10px] font-black text-orange-600 uppercase tracking-[0.3em] mb-1 italic">
+                  {{ translate.translate('PROD_TERMINAL') }}
+                </span>
+
+                <!-- Nom ligne -->
+                <h2 class="text-4xl font-black text-slate-800 tracking-tight group-hover:translate-x-1 transition-transform">
+                  {{ l.nom }}
+                </h2>
+
+              </div>
+              
+              <!-- Icône action -->
+              <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-inner">
+
+                <!-- Flèche -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+
+              </div>
+
+            </div>
+
+            <!-- Footer carte -->
+            <div class="flex items-center gap-4 border-t border-slate-50 pt-6">
+
+              <!-- Indicateur visuel (points type status) -->
+              <div class="flex gap-1">
+                <div class="w-1.5 h-1.5 rounded-full bg-orange-600"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+              </div>
+
+              <!-- Statut -->
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">
+                {{ translate.translate('LOCAL_SERVER') }}
+              </span>
+
+            </div>
+
+          </div>
+
+        </button>
+
+      }
+
+    </div>
+
+    <!-- FOOTER DE PAGE -->
+    <div class="mt-20 p-8 border-t border-slate-200 text-center">
+
+      <p class="text-slate-400 text-xs font-bold uppercase tracking-widest italic">
+        {{ translate.translate('BONDUELLE_MES_FOOTER') }}
+      </p>
+
+    </div>
+
+  </div>
+</div>

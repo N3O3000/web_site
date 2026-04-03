@@ -1,0 +1,165 @@
+
+<!-- PAGE PRINCIPALE IGNITION SCADA -->
+<div class="min-h-screen bg-slate-50 text-slate-900 p-6 md:p-12 font-sans relative overflow-hidden">
+  
+  <!-- Effet décoratif (background glow) -->
+  <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-100 opacity-40 blur-[120px] -z-10"></div>
+
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- HEADER : logo + titre + navigation -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-8">
+
+      <!-- Bloc identité -->
+      <div class="flex items-center gap-8">
+
+        <!-- Logo avec effet glow -->
+        <div class="relative">
+          <div class="absolute inset-0 bg-cyan-400 blur-2xl opacity-10"></div>
+
+          <!-- Conteneur logo -->
+          <div class="relative w-24 h-24 bg-white rounded-[2.5rem] border-2 border-slate-100 flex items-center justify-center shadow-xl overflow-hidden">
+            <img src="logos/ignition.png" alt="Ignition" class="w-14 h-14 object-contain">
+          </div>
+        </div>
+
+        <!-- Texte identité -->
+        <div>
+
+          <!-- Badges -->
+          <div class="flex items-center gap-3 mb-2">
+            <span class="px-3 py-1 bg-[#335544] text-white rounded-lg text-[10px] font-black uppercase tracking-[0.2em] italic">
+              {{ translate.translate('FACTORY_LABEL') }}
+            </span>
+
+            <span class="text-slate-300">/</span>
+
+            <span class="text-cyan-600 font-bold uppercase text-[10px] tracking-[0.2em] italic">
+              {{ translate.translate('GATEWAY_LABEL') }}
+            </span>
+          </div>
+
+          <!-- Titre principal -->
+          <h1 class="text-5xl font-black tracking-tighter uppercase italic text-slate-800">
+            Ignition <span class="text-cyan-500">SCADA</span>
+          </h1>
+
+          <!-- Sous-titre dynamique -->
+          <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.4em] mt-1 italic">
+            {{ translate.translate('SITE_LABEL') }} : 
+            {{ ville.replace('-', ' ') }} · 
+            {{ translate.translate('IGNITION_SUB') }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Bouton retour / sortie session -->
+      <button 
+        (click)="goBack()" 
+        class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-slate-500 font-bold hover:bg-[#335544] hover:text-white transition-all active:scale-95 shadow-sm uppercase">
+
+        ← {{ translate.translate('EXIT_SESSION') }}
+
+      </button>
+
+    </div>
+
+    <!-- GRID DES TERMINAUX / INSTANCES IGNITION -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Boucle des lignes Ignition -->
+      @for (l of lignes; track l.nom) {
+
+        <!-- Carte terminal Ignition -->
+        <button 
+          (click)="ouvrirLigne(l.url)"
+          class="group relative bg-white p-10 rounded-[3rem] border-2 border-transparent hover:border-cyan-500 transition-all duration-300 text-left active:scale-[0.98] shadow-lg hover:shadow-2xl"
+        >
+
+          <!-- Header carte -->
+          <div class="flex justify-between items-start mb-10">
+
+            <!-- Icône système -->
+            <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-500 shadow-inner">
+
+              <!-- Icône analytics -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+
+            </div>
+
+            <!-- Numéro d'instance -->
+            <div class="text-right">
+              <span class="block text-[9px] font-black text-slate-300 uppercase tracking-widest italic">
+                {{ translate.translate('INSTANCE_NODE') }}
+              </span>
+              <span class="text-cyan-500 font-mono text-xl font-bold">
+                #0{{ $index + 1 }}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Contenu principal -->
+          <div>
+
+            <!-- Nom du terminal -->
+            <h2 class="text-3xl font-black text-slate-800 mb-2 tracking-tight group-hover:text-cyan-600 transition-colors">
+              {{ l.nom }}
+            </h2>
+
+            <!-- Description -->
+            <p class="text-slate-400 font-medium italic text-sm">
+              {{ translate.translate('PERSPECTIVE_SESSION') }}
+            </p>
+
+          </div>
+
+          <!-- Footer carte -->
+          <div class="mt-10 flex items-center justify-between border-t border-slate-50 pt-6">
+
+            <!-- Statut connecté -->
+            <div class="flex items-center gap-3">
+              <div class="w-2 h-2 bg-cyan-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(6,182,212,1)]"></div>
+              <span class="text-cyan-600 font-black text-[10px] tracking-[0.2em] uppercase italic">
+                {{ translate.translate('CONNECTED_STATUS') }}
+              </span>
+            </div>
+
+            <!-- Indicateur visuel animé -->
+            <div class="flex gap-1">
+              
+              <!-- Boucle interne pour animation des barres -->
+              @for(i of [1,2,3]; track i) {
+                <div 
+                  class="w-1 h-4 bg-slate-100 rounded-full group-hover:bg-cyan-500 transition-all duration-300"
+                  [style.transitionDelay]="$index * 50 + 'ms'">
+                </div>
+              }
+
+            </div>
+
+          </div>
+
+        </button>
+
+      } @empty {
+
+        <!-- Message si aucune instance disponible -->
+        <div class="col-span-full py-24 text-center bg-white rounded-[3rem] border-4 border-dashed border-slate-100 shadow-inner">
+
+          <p class="text-slate-300 font-black text-xl uppercase tracking-widest italic">
+            {{ translate.translate('NO_IGNITION') }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+</div>

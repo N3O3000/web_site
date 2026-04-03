@@ -1,0 +1,8 @@
+{
+  "leancure": { "id": "leancure", "nom": "Leancure", "logo": "logos/leancure.png", "color": "bg-orange-500", "type": "interne", "desc": "Suivi de performance MES" },
+  "fabriq": { "id": "fabriq", "nom": "Fabriq", "logo": "logos/fabriq.png", "color": "bg-blue-600", "type": "externe", "url": "https://app.fabriq.co", "desc": "Gestion de l'atelier" },
+  "markem-colos": { "id": "markem-colos", "nom": "Markem Colos", "logo": "logos/markem-colos.png", "color": "bg-purple-600", "type": "interne", "desc": "Traçabilité & Marquage" },
+  "erelia": { "id": "erelia", "nom": "Erelia", "logo": "logos/erelia.png", "color": "bg-red-600", "type": "interne", "desc": "Contrôle pondéral" },
+  "ignition": { "id": "ignition", "nom": "Ignition", "logo": "logos/ignition.png", "color": "bg-slate-900", "type": "interne", "desc": "Supervision SCADA" },
+  "manouvelleapplication": { "id": "manouvelleapplication", "nom": "Nouvelle Application", "logo": "logos/nouvelle-application.png", "color": "bg-green-600", "type": "interne", "desc": "Description de la nouvelle application" }
+}

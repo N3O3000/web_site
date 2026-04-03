@@ -1,0 +1,143 @@
+
+<!-- PAGE PRINCIPALE ERÉLIA (PESAGE) -->
+<div class="min-h-screen bg-[#fcfcfc] text-slate-900 p-6 md:p-12">
+
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- HEADER -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+
+      <!-- Bloc logo + identité -->
+      <div class="flex items-center gap-6">
+
+        <!-- Logo avec effet hover -->
+        <div class="relative group">
+
+          <!-- Glow rouge au hover -->
+          <div class="absolute inset-0 bg-red-500 blur-xl opacity-10 group-hover:opacity-30 transition-opacity"></div>
+
+          <!-- Conteneur logo -->
+          <div class="relative w-24 h-24 bg-white rounded-[2rem] shadow-xl flex items-center justify-center p-4 border border-slate-100 transition-transform group-hover:scale-105">
+            <img src="/logos/erelia.png" alt="Erelia Bassetti Group" class="w-full h-full object-contain">
+          </div>
+
+        </div>
+
+        <!-- Texte identité -->
+        <div>
+
+          <!-- Badges -->
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-3 py-1 bg-[#335544] text-white rounded-lg text-[10px] font-black uppercase tracking-widest">
+              {{ translate.translate('QUALITY_GROUP') }}
+            </span>
+
+            <span class="text-slate-300">/</span>
+
+            <span class="text-red-600 font-bold text-[10px] uppercase tracking-widest italic">
+              {{ translate.translate('WEIGHT_MEASURE') }}
+            </span>
+          </div>
+
+          <!-- Titre principal -->
+          <h1 class="text-5xl font-black tracking-tighter uppercase italic text-slate-800">
+            Erelia <span class="text-red-600">Pesage</span>
+          </h1>
+
+          <!-- Sous-titre dynamique -->
+          <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em] mt-1 italic">
+            {{ translate.translate('WEIGHT_DESC_SUB') }} · {{ ville.replace('-', ' ') }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Bouton retour -->
+      <button 
+        (click)="goBack()" 
+        class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-slate-500 font-bold hover:bg-[#335544] hover:text-white transition-all active:scale-95 shadow-sm uppercase tracking-tight"
+      >
+        ← {{ translate.translate('EXIT_ERELIA') }}
+      </button>
+
+    </div>
+
+    <!-- GRID DES LIGNES DE PESAGE -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Boucle des lignes -->
+      @for (l of lignes; track l.nom) {
+
+        <!-- Carte ligne Erelia -->
+        <button 
+          (click)="ouvrirLigne(l.url)"
+          class="group relative p-10 bg-white rounded-[3rem] border-2 border-slate-100 hover:border-red-600/30 shadow-lg hover:shadow-2xl transition-all duration-300 text-left active:scale-[0.98]"
+        >
+
+          <!-- Header carte -->
+          <div class="flex justify-between items-center mb-8">
+
+            <!-- Statut + label -->
+            <div class="flex items-center gap-3">
+              <div class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></div>
+              <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">
+                {{ translate.translate('WEIGHING_POST') }}
+              </span>
+            </div>
+
+            <!-- Icône action -->
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
+
+              <!-- Flèche -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+
+            </div>
+
+          </div>
+
+          <!-- Nom de la ligne -->
+          <h2 class="text-4xl font-black text-slate-800 tracking-tight group-hover:text-red-600 transition-colors">
+            {{ l.nom }}
+          </h2>
+
+          <!-- Description -->
+          <p class="text-slate-500 mt-3 font-medium text-sm leading-relaxed italic">
+            {{ translate.translate('ERELIA_DESC') }}
+          </p>
+          
+          <!-- Footer carte -->
+          <div class="mt-8 pt-6 border-t border-slate-50 flex items-center justify-between">
+
+            <!-- Label système -->
+            <span class="text-[10px] font-bold text-slate-300 uppercase tracking-tighter">
+              {{ translate.translate('BASSETTI_SYSTEM') }}
+            </span>
+
+            <!-- CTA hover -->
+            <span class="text-red-600 font-black text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all italic">
+              {{ translate.translate('LAUNCH_WEIGHING') }} →
+            </span>
+
+          </div>
+
+        </button>
+
+      } @empty {
+
+        <!-- Message si aucune ligne -->
+        <div class="col-span-full py-24 text-center bg-white rounded-[4rem] border-4 border-dashed border-slate-100 shadow-inner">
+
+          <p class="text-slate-300 font-black text-xl uppercase tracking-[0.3em] italic">
+            {{ translate.translate('NO_ERELIA') }}
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<!-- PAGE DE SÉLECTION DES PAYS -->
+<div class="w-full min-h-[calc(100vh-200px)] bg-slate-50 flex flex-col justify-center py-8">
+
+  <div class="max-w-7xl mx-auto px-6">
+    
+    <!-- HEADER / TITRE -->
+    <div class="text-center mb-10">
+
+      <!-- Titre principal -->
+      <h2 class="text-3xl font-black text-slate-800 uppercase tracking-tighter mb-2">
+        Sélectionnez votre pays
+      </h2>
+
+      <!-- Ligne décorative -->
+      <div class="w-16 h-1 bg-[#335544] mx-auto rounded-full"></div>
+
+    </div>
+
+    <!-- GRID DES PAYS -->
+    <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+
+      <!-- Boucle Angular (nouvelle syntaxe @for) -->
+      @for (p of paysListe; track p.nom) {
+
+        <!-- Bloc pays (image + label) -->
+        <div class="flex flex-col items-center gap-3">
+
+          <!-- Bouton de sélection -->
+
+          <!-- Classe dynamique selon sélection -->
+          <button 
+            (click)="choisirPays(p.nom)"
+            [class]="p.nom === paysSelectionne 
+              ? 'ring-4 ring-[#335544] scale-105 shadow-2xl' 
+              : 'hover:scale-105 hover:shadow-xl shadow-md border-slate-200'"
+            class="relative w-56 md:w-60 aspect-[3/2] bg-white rounded-[2rem] overflow-hidden transition-all duration-300 border-2 active:scale-95 group"
+          >
+
+            <!-- Image du drapeau -->
+            <img 
+              [src]="p.drapeau" 
+              [alt]="p.nom" 
+              class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all"
+            >
+
+            <!-- Overlay si sélectionné -->
+            @if (p.nom === paysSelectionne) {
+              <div class="absolute inset-0 bg-[#335544]/30 flex items-center justify-center backdrop-blur-[2px]">
+
+                <!-- Icône validation -->
+                <div class="bg-white p-3 rounded-2xl shadow-2xl animate-in zoom-in duration-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#335544]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+
+              </div>
+            }
+
+          </button>
+
+          <!-- Label du pays -->
+          <span 
+            [class]="p.nom === paysSelectionne 
+              ? 'text-[#335544] font-black' 
+              : 'text-slate-400 font-bold'" 
+            class="uppercase tracking-[0.2em] text-[10px] transition-colors"
+          >
+            {{ p.nom }}
+          </span>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+</div>

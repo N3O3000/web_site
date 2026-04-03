@@ -1,3 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+:root {
+  --bonduelle-green: #335544;
+  --bonduelle-light: #f4f7f5; /* Un gris-vert très clair pour les fonds */
+}
+
+/* On peut aussi créer une classe Tailwind personnalisée dans le fichier de config, 
+   ou simplement l'utiliser via les crochets : bg-[#335544] */

@@ -1,0 +1,7 @@
+{
+  "estrees-mons": ["leancure", "fabriq", "markem-colos", "erelia", "ignition", "manouvelleapplication"],
+  "vaulx-vraucourt": ["leancure", "fabriq", "markem-colos"],
+  "renescure": ["leancure", "fabriq", "erelia"],
+  "labenne": ["leancure", "markem-colos"],
+  "san-paolo": ["markem-colos", "ignition"]
+}

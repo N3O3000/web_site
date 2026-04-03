@@ -1,0 +1,103 @@
+<!-- CONTENEUR PRINCIPAL : Plein écran avec fond gris clair -->
+<div class="min-h-screen bg-slate-50 p-6 md:p-16">
+
+  <!-- CENTREUR DE CONTENU -->
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- HEADER : Titres dynamiques et bouton de retour -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-slate-200 pb-10">
+      
+      <div>
+        <!-- CONTEXTE : Badge pays et nom de la ville nettoyé -->
+        <div class="flex items-center gap-3 mb-4">
+           <span class="px-4 py-1.5 bg-[#335544] text-white rounded-full text-xs font-black uppercase tracking-widest shadow-sm">
+             {{ pays }}
+           </span>
+
+           <span class="text-slate-300 font-light text-2xl">/</span>
+
+           <span class="text-[#335544] font-black uppercase tracking-widest text-sm italic">
+             {{ villeId.replace('-', ' ') }}
+           </span>
+        </div>
+
+        <!-- TITRE : Traduction dynamique des libellés -->
+        <h1 class="text-6xl font-black text-slate-900 tracking-tighter">
+          {{ translate.translate('APPS_TITLE') }} 
+          <span class="text-[#335544]">
+            {{ translate.translate('AVAILABLE_LABEL') }}
+          </span>
+        </h1>
+      </div>
+      
+      <button 
+        (click)="goBack()" 
+        class="flex items-center gap-3 px-8 py-4 bg-white rounded-2xl shadow-sm font-bold text-[#335544] active:scale-95 transition border border-slate-100 hover:bg-[#335544] hover:text-white group"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        {{ translate.translate('CHANGE_SITE') }}
+      </button>
+
+    </div>
+
+    <!-- GRILLE : Affiche les cartes d'applications générées par le filtrage JSON -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <!-- BOUCLE DYNAMIQUE : Parcourt appsDuSite (reconstruit via catalogue + matrice) -->
+      @for (app of appsDuSite; track app.id) {
+
+        <button 
+          (click)="openApp(app)" 
+          class="group bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl transition-all active:scale-95 flex flex-col items-start gap-8 border-2 border-transparent hover:border-[#335544]/20 text-left relative overflow-hidden"
+        >
+          
+          <!-- DESIGN : Barre supérieure avec la couleur définie dans applications.json -->
+          <div [class]="app.color" class="absolute top-0 left-0 right-0 h-2 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+
+          <!-- LOGO : Conteneur avec couleur dynamique et image de l'app -->
+          <div [class]="app.color" class="w-24 h-24 rounded-[2rem] flex-shrink-0 flex items-center justify-center shadow-lg shadow-black/5 transform group-hover:rotate-3 transition-transform p-4">
+            <img [src]="app.logo" [alt]="app.nom" class="max-w-full max-h-full object-contain">
+          </div>
+          
+          <!-- TEXTES : Nom et description extraits du catalogue -->
+          <div class="space-y-2">
+            <h3 class="text-3xl font-black text-slate-800 group-hover:text-[#335544] transition-colors tracking-tight">
+              {{ app.nom }}
+            </h3>
+            <p class="text-slate-500 text-base font-medium leading-relaxed italic">
+              {{ app.desc }}
+            </p>
+          </div>
+
+          <!-- ACTION : Icône flèche indiquant l'interactivité -->
+          <div class="w-full pt-4 flex justify-end">
+            <div class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-[#335544] group-hover:bg-[#335544] group-hover:text-white transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+
+        </button>
+
+      }
+
+      <!-- ETAT VIDE : Affiché si le fichier application-by-site.json ne contient rien pour ce site -->
+      @empty {
+        <div class="col-span-full p-24 text-center bg-white rounded-[4rem] border-4 border-dashed border-slate-100 shadow-inner">
+          <div class="text-6xl mb-6">📂</div>
+          <p class="text-slate-400 font-black text-2xl uppercase tracking-widest italic">
+            {{ translate.translate('NO_CONFIG') }}
+          </p>
+          <p class="text-slate-300 font-medium mt-2 italic">
+            {{ translate.translate('CONTACT_IT') }}
+          </p>
+        </div>
+      }
+
+    </div>
+
+  </div>
+</div>
